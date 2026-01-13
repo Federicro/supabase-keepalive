@@ -1,0 +1,17 @@
+name: Dev Supabase Keepalive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # ogni 10 minuti
+  workflow_dispatch:
+
+jobs:
+  ping-dev:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping DEV
+        run: |
+          echo "Pinging DEV..."
+          code=$(curl -sS -L -m 20 -o /dev/null -w "%{http_code}" "${{ secrets.DEV_URL }}")
+          echo "DEV status=$code"
+          test "$code" = "200"
